@@ -2,6 +2,7 @@
 
 import os
 
+# whole sales exchange as returned by runbynobody.com
 TEXT = """To Priya, who runs an online soap shop, alone. From Left Basket Co., $3 per recovered basket.
 Message: Priya - 31 full baskets left this week is not people who changed their mind, it is people who got to the checkout and got distracted. I text each of them the photo of their own basket and a one-tap pay link within an hour, then one nudge next morning. $3 per basket that actually pays.
 Priya, 53 out of 100 so far: Distracted, you say. Show me one text built on one of my own baskets before any customer gets it. Can you do that?
@@ -12,7 +13,7 @@ Priya, 84 out of 100, sold: Yes, send me last night's basket and I'll read her t
 def write_line(out_dir, text):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(text.rstrip() + "\n")
 
 
 def main():
